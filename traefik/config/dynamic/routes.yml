@@ -1,0 +1,78 @@
+http:
+  routers:
+    authelia:
+      rule: "Host(`auth.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [crowdsec]
+      service: authelia
+ 
+    forgejo:
+      rule: "Host(`git.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [crowdsec]
+      service: forgejo
+
+    traefik:
+      rule: "Host(`traefik.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [secured]
+      service: api@internal
+
+    vaultwarden:
+      rule: "Host(`vault.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [crowdsec]
+      service: vaultwarden
+
+    syncthing:
+      rule: "Host(`sync.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [secured]
+      service: syncthing
+
+    backrest:
+      rule: "Host(`backrest.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [secured]
+      service: backrest
+
+    dockge:
+      rule: "Host(`dockge.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [secured]
+      service: dockge
+
+    glance:
+      rule: "Host(`glance.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [secured]
+      service: glance
+
+    beszel:
+      rule: "Host(`beszel.tail.3tek.pro.vn`)"
+      entryPoints: [websecure]
+      tls: { certResolver: cloudflare }
+      middlewares: [secured]
+      service: beszel
+
+  serversTransports:
+    insecure-transport:
+      insecureSkipVerify: true
+
+  services:
+    authelia:    { loadBalancer: { servers: [{ url: "http://authelia:9091" }] } }
+    vaultwarden: { loadBalancer: { servers: [{ url: "http://vaultwarden:80" }] } }
+    syncthing:   { loadBalancer: { serversTransport: insecure-transport, servers: [{ url: "https://syncthing:8384" }] } }
+    backrest:    { loadBalancer: { servers: [{ url: "http://backrest:9898" }] } }
+    dockge:      { loadBalancer: { servers: [{ url: "http://dockge-dockge-1:5001" }] } }
+    glance:      { loadBalancer: { servers: [{ url: "http://glance:8080" }] } }
+    beszel:      { loadBalancer: { servers: [{ url: "http://beszel:8090" }] } }
+    forgejo:     { loadBalancer: { servers: [{ url: "http://forgejo:3000" }] } }

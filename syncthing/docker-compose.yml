@@ -1,0 +1,31 @@
+services:
+  syncthing:
+    image: syncthing/syncthing:latest
+    container_name: syncthing
+    hostname: thanhnp-syncthing
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Ho_Chi_Minh
+      - STGUIADDRESS=0.0.0.0:8384
+    volumes:
+      - /mnt/storage/syncthing:/var/syncthing
+      - ./config:/var/syncthing/config
+    ports:
+      - "127.0.0.1:8384:8384"   # Web UI chỉ đi qua NPM hoặc SSH/Tailscale
+      - "22000:22000/tcp"       # Đồng bộ file TCP
+      - "22000:22000/udp"       # Đồng bộ file QUIC
+      - "21027:21027/udp"       # Khám phá thiết bị trong LAN
+    networks:
+      - proxy_net
+    restart: unless-stopped
+    healthcheck:
+      test: curl -fkLsS -m 2 127.0.0.1:8384/rest/noauth/health | grep -o --color=never OK || exit 1
+      interval: 1m
+      timeout: 10s
+      retries: 3
+
+networks:
+  proxy_net:
+    external: true
+

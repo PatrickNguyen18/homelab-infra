@@ -1,0 +1,17 @@
+services:
+  glance:
+    container_name: glance
+    image: glanceapp/glance:latest
+    restart: unless-stopped
+    networks:
+      - proxy_net
+    ports:
+      - "127.0.0.1:8080:8080" # Hoặc gắn vào proxy_net để mở qua NPM
+    volumes:
+      - ./config:/app/config
+      - ./assets:/app/assets
+      - /etc/localtime:/etc/localtime:ro
+      - /mnt/storage:/mnt/storage:ro
+networks: 
+  proxy_net:
+    external: true

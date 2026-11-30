@@ -1,0 +1,70 @@
+pages:
+  - name: Homelab
+    columns:
+      - size: small
+        widgets:
+          - type: calendar
+            first-day-of-week: monday
+
+          - type: weather
+            location: Ho Chi Minh City, Vietnam
+            units: metric
+            hour-format: 24h
+          - type: server-stats
+            title: Máy Chủ Homelab
+            servers:
+              - type: local
+                name: Ubuntu Homelab
+                mountpoints:
+                  "/":
+                    name: NVMe OS (250GB)
+                  "/mnt/storage":
+                    name: Orico Storage (2TB)
+
+      - size: full
+        widgets:
+          - type: search
+            search-engine: google
+            autofocus: true
+
+          - type: monitor
+            cache: 1m
+            title: Dịch Vụ Homelab
+            sites:
+              - title: Immich Photos
+                url: http://192.168.1.50:2283
+                icon: sh:immich
+              - title: Vaultwarden
+                url: http://192.168.1.50:1776
+                icon: sh:vaultwarden
+              - title: Syncthing
+                url: http://192.168.1.50:8384
+                icon: sh:syncthing
+              - title: Beszel Monitor
+                url: http://192.168.1.50:8090
+                icon: sh:beszel
+              - title: Dockge
+                url: http://192.168.1.50:5001
+                icon: sh:dockge
+              - title: Nginx Proxy Manager
+                url: http://192.168.1.50:81
+                icon: sh:nginx-proxy-manager
+
+          - type: rss
+            title: Điểm Báo Hôm Nay
+            limit: 10
+            collapse-after: 5
+            feeds:
+              - url: https://vnexpress.net/rss/tin-moi-nhat.rss
+                title: VnExpress
+              - url: https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss
+                title: VnExpress Số Hóa
+              - url: https://tuoitre.vn/rss/tin-moi-nhat.rss
+                title: Tuổi Trẻ
+
+
+      - size: small
+        widgets:
+          - type: docker-containers
+            title: Docker Containers
+            cache: 1m

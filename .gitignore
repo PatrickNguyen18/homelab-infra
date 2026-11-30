@@ -1,0 +1,35 @@
+# Chặn file secret trần (chỉ cho phép .env.enc đã mã hóa SOPS)
+.env
+*.key
+*.pem
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.swp
+*.save
+*.bak
+
+# Chặn cert & log của Traefik / Nginx
+traefik/config/acme.json
+traefik/logs/
+nginx/data/
+nginx/letsencrypt/
+
+# Chặn dữ liệu runtime / database / cache của các container
+**/data/
+**/vw-data/
+**/beszel_data/
+**/beszel_agent_data/
+**/beszel_socket/
+**/server-data/
+**/agent-config/
+**/cache/
+**/tmp/
+**/logs/
+backrest/config/
+syncthing/config/
+crowdsec/config/
+authelia/config/
+shodan-python/
+immich/postgres/

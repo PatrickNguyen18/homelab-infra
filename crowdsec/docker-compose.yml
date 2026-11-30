@@ -1,0 +1,21 @@
+services:
+  crowdsec:
+    image: crowdsecurity/crowdsec:latest
+    container_name: crowdsec
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      COLLECTIONS: "crowdsecurity/traefik crowdsecurity/http-cve crowdsecurity/linux crowdsecurity/sshd"
+    volumes:
+      - ./config:/etc/crowdsec
+      - ./data:/var/lib/crowdsec/data
+      - /var/log/auth.log:/var/log/auth.log:ro
+      - /home/thanhnp/docker/traefik/logs:/var/log/traefik:ro
+    ports:
+      - "127.0.0.1:8085:8080" # Local API (LAPI) for host nftables bouncer
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

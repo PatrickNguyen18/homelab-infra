@@ -1,0 +1,18 @@
+services:
+  authelia:
+    image: authelia/authelia:latest
+    container_name: authelia
+    restart: unless-stopped
+    volumes:
+      - ./config:/config
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET: "<JWT_SECRET>"
+      AUTHELIA_SESSION_SECRET: "<SESSION_SECRET>"
+      AUTHELIA_STORAGE_ENCRYPTION_KEY: "<STORAGE_ENCRYPTION_KEY>"
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

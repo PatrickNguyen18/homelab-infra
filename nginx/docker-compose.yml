@@ -1,0 +1,21 @@
+services:
+  app:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "100.108.252.91:81:81"   # Chỉ mở trang Admin qua Tailscale IP
+      - "127.0.0.1:81:81"
+    environment:
+      TZ: "Asia/Ho_Chi_Minh"
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

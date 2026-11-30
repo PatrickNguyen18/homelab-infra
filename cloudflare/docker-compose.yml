@@ -1,0 +1,14 @@
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: tunnel --no-autoupdate --protocol http2 run
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

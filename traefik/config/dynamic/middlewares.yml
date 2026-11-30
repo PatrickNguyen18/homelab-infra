@@ -1,0 +1,29 @@
+http:
+  middlewares:
+    crowdsec:
+      plugin:
+        crowdsec-bouncer:
+          enabled: true
+          crowdsecMode: live
+          crowdsecLapiKey: "vNfH3nRd6P0BLrQGGZJackkCpnJKrhLj5FmsvJkkUJY"
+          crowdsecLapiHost: "crowdsec:8080"
+          crowdsecLapiScheme: http
+          forwardedHeadersTrustedIPs:
+            - "172.24.0.0/16" # proxy_net
+
+    authelia:
+      forwardAuth:
+        address: "http://authelia:9091/api/authz/forward-auth"
+        trustForwardHeader: true
+        authResponseHeaders:
+          - Remote-User
+          - Remote-Groups
+          - Remote-Email
+          - Remote-Name
+
+    # Combined chain: CrowdSec checks IP first, then Authelia checks SSO
+    secured:
+      chain:
+        middlewares:
+          - crowdsec
+          - authelia

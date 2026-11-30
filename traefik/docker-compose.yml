@@ -1,0 +1,23 @@
+services:
+  traefik:
+    image: traefik:v3.2
+    container_name: traefik
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "100.108.252.91:8088:8080" # Dashboard only on Tailscale IP
+    env_file:
+      - .env # Put CF_DNS_API_TOKEN=... here (chmod 600)
+    volumes:
+      #- /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./config/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./config/dynamic:/etc/traefik/dynamic:ro
+      - ./config/acme.json:/etc/traefik/acme.json
+      - ./logs:/var/log/traefik
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true

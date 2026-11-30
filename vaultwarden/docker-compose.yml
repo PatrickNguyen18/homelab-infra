@@ -1,0 +1,21 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.tail.3tek.pro.vn"
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      SIGNUPS_ALLOWED: "false"
+
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - "127.0.0.1:1776:80"
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true
+

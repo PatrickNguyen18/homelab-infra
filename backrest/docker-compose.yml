@@ -1,0 +1,37 @@
+services:
+  backrest:
+    image: garethgeorge/backrest:v1.14.1
+    container_name: backrest
+    hostname: thanhnp-homelab
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - BACKREST_DATA=/data
+      - BACKREST_CONFIG=/config/config.json
+      - BACKREST_PORT=0.0.0.0:9898
+      - XDG_CACHE_HOME=/cache
+      - TMPDIR=/tmp
+      - TZ=Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:9898:9898"
+    volumes:
+      - ./data:/data
+      - ./config:/config
+      - ./cache:/cache
+      - ./tmp:/tmp
+      # Nguồn dữ liệu cần backup (chỉ đọc :ro để chống ghi đè/xóa nhầm dữ liệu gốc)
+      - /home/thanhnp/docker:/userdata/docker:ro
+      - /mnt/storage:/userdata/storage:ro
+      - /mnt/disk_orico2tb/backups/databases:/userdata/db-dumps:ro
+      - /mnt/disk_orico2tb/backups/vaultwarden:/userdata/vaultwarden-dumps:ro
+      # Kho chứa Restic Repo mã hóa trên ổ backup vật lý riêng
+      - /mnt/disk_orico2tb/backrest-repo:/repos/local-orico2tb
+      # Thư mục đích an toàn dùng khi cần bung (Restore) dữ liệu
+      - /mnt/disk_orico2tb/backrest-restore:/restore
+    networks:
+      - proxy_net
+
+networks:
+  proxy_net:
+    external: true
