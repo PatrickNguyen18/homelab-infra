@@ -4,6 +4,11 @@
   "timezone": "Asia/Ho_Chi_Minh",
   "packageRules": [
     {
+      "matchPackageNames": ["ghcr.io/immich-app/postgres"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "minor and patch updates"
     }
