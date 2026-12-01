@@ -10,7 +10,7 @@ spec:
       matchExpressions:
         - key: kubernetes.io/metadata.name
           operator: NotIn
-          values: ["kube-system", "kyverno", "falco", "flux-system", "vuln-lab", "default"]
+          values: ["kube-system", "kyverno", "falco", "flux-system", "vuln-lab"]
     resourceRules:
       - apiGroups: [""]
         apiVersions: ["v1"]
